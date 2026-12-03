@@ -1,0 +1,77 @@
+\usepackage[autocompile]{gregoriotex}
+\usepackage[savepos]{zref}
+
+\newcommand{\hasLen}[2]{%
+	\StrLen{#1}[\templen]%
+	\ifthenelse{\templen > 0}{#2}{}}
+
+\newcounter{gregcount}
+\setcounter{gregcount}{0}
+
+\newcommand{\cgreg}[4]{%
+  \nopagebreak%
+  \gresetinitiallines{#1}%
+  %\hasLen{#2}{\expandafter\gregAnnotate\expandafter{#2}}%
+  %\hasLen{#2}{\greannotation{#2}}%
+  \greannotation{#2}%
+  \hasLen{#3}{\grechangedim{annotationraise}{#3}{scalable}}%
+  \gregorioscore{#4}%
+  \noindent\ignorespacesafterend%
+}
+
+\newenvironment{grego}[3]{%
+\noindent\ignorespaces%
+\setcounter{gregcount}{\thegregcount + 1}%
+\def\fname{gtemp/gregorio\thegregcount.gabc}%
+\def\gregi{#1}%
+\def\gregii{#2}%
+\def\gregiii{#3}%
+%\thegregcount, \fname, \gregi, \gregii, \gregiii
+\begingroup%
+\csname filecontents*\endcsname[overwrite]{\fname}
+}{%
+\csname endfilecontents*\endcsname%
+\endgroup%
+\cgreg{\gregi}{\gregii}{\gregiii}{\fname}%
+}
+
+
+\newenvironment{greg}{\grego{0}{}{}}{\endgrego}
+\newenvironment{gregc}[2]{\grego{1}{#1}{#2}}{\endgrego}
+
+
+
+
+
+%\newcommand{\greg0}[1]{}
+
+\makeatletter
+\newcounter{score}
+\newcounter{tabstop}[score]
+\newcommand{\grealign}{%
+	\@bsphack%
+	\ifgre@boxing\else%
+		\kern\gre@dimen@begindifference%
+		\stepcounter{tabstop}%
+		\expandafter\zsavepos{stop-\thescore-\thetabstop}%
+		\kern-\gre@dimen@begindifference%
+	\fi%
+	\@esphack%
+}
+
+\newlength\stextwidth
+\newcommand{\grematchlen}[5]{%
+  \nopagebreak\noindent%
+  \hspace{#1}%
+  #4%
+  \zsavepos{cur}%
+  \setlength{\stextwidth}{\dimexpr(\zposx{stop-#2} sp - \zposx{cur} sp + #3)}
+  \makebox[\stextwidth][s]{#5}%
+}
+
+\newcommand{\padtxt}[3]{%
+  \nopagebreak\noindent%
+  \hspace{#1}%
+%  \setlength{\stextwidth}{#2}%
+  \makebox[#2][s]{#3}%
+}

@@ -1,0 +1,49 @@
+\usepackage{fancyhdr, extramarks, lettrine, paracol, multicol, geometry, fontspec, xcolor, calc, xstring, ifthen}
+\usepackage[english]{babel}
+
+\geometry{
+	paperwidth=\pw, paperheight=\ph,
+	twoside, hmargin={\mg,\m},
+	vmargin=\m, headheight=14pt
+}
+
+\setmainfont{FreeSerif}[Scale=\scalefont]
+\newfontfamily\rubfont{FreeSerif}[Scale=\scalerub]
+\newcommand{\rubric}[1]{\textcolor{red}{\rubfont{#1}}}
+\newcommand{\rubni}[1]{\noindent\textcolor{red}{\rubfont{#1}}}
+\newcommand{\bl}[1]{\textcolor{black}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\newfontfamily\dropfont{GenzschInitials.ttf}[Scale=\scalefont]
+\newcommand{\drop}[1]{{\dropfont\textcolor{red}{#1}}}
+
+\newcommand\dd[1]{\lettrine{\drop{#1}}}
+
+\newfontfamily\vr{FancyVR.ttf}[Scale=\scalefont]
+\newcommand{\vv}{\textcolor{red}{\vr V.}}
+\newcommand{\rr}{\textcolor{red}{\vr R.}}
+
+\newcommand{\ra}{{\large\textcolor{red}{\symbol{"2217}}}}
+\newcommand{\rd}{\textcolor{red}{\textdagger}}
+\newcommand{\hps}[1]{%
+\vskip 1.0em plus 1.0em minus 0.5em%
+{\centering{\textsc{\textcolor{red}{#1}}}\nopagebreak\par}\nopagebreak}
+
+\newcommand{\hmin}[1]{%
+\vskip 0.5em plus 0.5em minus 0.3em%
+{\centering{\rubric{#1}}\nopagebreak\par}\nopagebreak}
+
+\makeatletter
+\def\thickhrule{\leavevmode \leaders \hrule height 1ex \hfill \kern \z@}
+\def\position{\centering}
+\renewcommand{\@makechapterhead}[1]{%
+	\vspace*{10\p@}%
+	{\parindent \z@ \position \reset@font
+		\par\nobreak
+		\vspace*{10\p@}%
+		{\Huge \bfseries \textsc{\textcolor{red}{#1}}\par\nobreak}
+		\par\nobreak
+		\vskip 30\p@
+}}
+\setlength\columnseprule{.4pt}
+\makeatother

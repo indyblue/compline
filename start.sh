@@ -1,6 +1,19 @@
-cd /home/user/www/tex-latex
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+mkdir -p gtemp
+
+if ! docker image inspect compline-tex >/dev/null 2>&1; then
+  docker build -t compline-tex .
+fi
+
+user_options=(--user "$(id -u):$(id -g)")
+if [[ $(docker --version) == *podman* ]]; then
+  user_options+=(--userns=keep-id)
+fi
 
 docker run --rm \
-  --user "$(id -u):$(id -g)" \
+  "${user_options[@]}" \
   -v "$PWD:/work" \
   compline-tex dom_compl.tex
