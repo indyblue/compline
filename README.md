@@ -31,6 +31,10 @@ For Compline throughout the week in the same A5 format:
 This writes `compline_week_a5.pdf`. The opening, hymns, concluding prayers,
 Marian antiphons, and seasonal material appear once. The front index and each
 day's psalm section refer to these common pages; the PDF references are clickable.
+Sunday's psalms lead directly into the common conclusion and final Marian
+antiphons. The remaining weekday psalm sections follow, with flowing headings
+instead of mandatory page breaks. Space is reserved for each heading and the
+start of its antiphon.
 Wednesday, Friday, and Saturday also have Paschaltide psalm pointing in tone
 VIII G, matching the common Easter antiphon.
 

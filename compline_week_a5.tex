@@ -8,12 +8,25 @@
 \usepackage[hidelinks]{hyperref}
 \def\shch{Completorium}
 
+\newcounter{weekdaysection}
+\newcommand{\dayheading}[2]{%
+  \par\Needspace{9\baselineskip}%
+  \vspace{1.5\baselineskip}%
+  {\centering\chaptertitlefont\bfseries\textsc{\textcolor{red}{#1}}\par}%
+  \nobreak\vspace{0.5\baselineskip}%
+  \def\shch{#2}%
+  \markboth{#2}{#2}%
+  \stepcounter{weekdaysection}%
+  \pdfbookmark[0]{#1}{weekday-\theweekdaysection}%
+}
+
 \begin{document}
 \input{config/basicD}
 \input{config/gregD}
 \makeatletter
 \let\ps@plain\ps@fancy
 \makeatother
+\fancyhead[C]{{\runningheadfont\rightmark}}
 \selectlanguage{latin}
 \chapter*{Completorium\\per hebdomadam}
 \thispagestyle{empty}
@@ -41,10 +54,22 @@ Sabbato & 87, 102 (I, II) & \pageref{day-saturday}\\
 \chapter*{Initium commune}
 \pagetarget{common-opening}
 \def\shch{Initium commune}
+\markboth{Initium commune}{Initium commune}
 \input{tex/common/opening}
 \rubric{Sequuntur antiphona et psalmi diei: vide indicem, p.~\bl{\pageref{weekly-index}}.}\par
 \input{tex/common/paschal-antiphon}
 \input{tex/weekdays/sunday}
+
+\def\shch{Hymnus et conclusio}
+\markboth{Hymnus et conclusio}{Hymnus et conclusio}
+\input{tex/common/hymns}
+\input{tex/common/conclusion}
+\rubric{Sequitur antiphona B. Mariæ Virginis secundum tempus, p.~\bl{\pageref{common-marian}}.}\par
+
+\def\shch{Antiphonæ finales}
+\markboth{Antiphonæ finales}{Antiphonæ finales}
+\input{tex/common/marian}
+
 \input{tex/weekdays/monday}
 \input{tex/weekdays/tuesday}
 \input{tex/weekdays/wednesday}
@@ -52,27 +77,16 @@ Sabbato & 87, 102 (I, II) & \pageref{day-saturday}\\
 \input{tex/weekdays/friday}
 \input{tex/weekdays/saturday}
 
-\chapter*{Hymnus et conclusio}
-\pagetarget{common-hymn}
-\def\shch{Hymnus et conclusio}
-\rubric{Post psalmos et antiphonam repetitam dicuntur quæ sequuntur. Hymnus secundum diem vel tempus eligitur.}\par
-\input{tex/common/hymns}
-\input{tex/common/conclusion}
-\rubric{Sequitur antiphona B. Mariæ Virginis secundum tempus, p.~\bl{\pageref{common-marian}}.}\par
-
-\chapter*{Antiphonæ finales}
-\pagetarget{common-marian}
-\def\shch{Antiphonæ finales}
-\input{tex/common/marian}
-
 \chapter*{Hymni et responsoria propria}
 \pagetarget{common-seasonal}
 \def\shch{Proprium temporis}
+\markboth{Proprium temporis}{Proprium temporis}
 \rubric{Post hymnum proprium, capitulum et reliqua, p.~\bl{\pageref{capitulum}}, nisi aliter notetur.}\par
 \input{tex/common/seasonal}
 
 \chapter*{Psalmi --- Tempore Paschali}
 \pagetarget{paschal-psalms}
+\markboth{Psalmi --- T.P.}{Psalmi --- T.P.}
 \rubric{Pro feriis IV et VI et sabbato. Iidem psalmi ac per Annum, sed tono VIII. G propter antiphonam Allelúia, p.~\bl{\pageref{paschal-antiphon}}.}\par
 \input{tex/weekdays/wednesday-paschal}
 \input{tex/weekdays/friday-paschal}
