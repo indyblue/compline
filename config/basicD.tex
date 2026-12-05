@@ -1,8 +1,11 @@
 \baselineskip=1em plus 0.35em minus 0em
+\ifdefined\bodylinespread
+  \linespread{\bodylinespread}\selectfont
+\fi
 \pagestyle{fancy}
 \fancyhead{}
-\fancyhead[RO,LE]{\tiny{\thepage}}
-\fancyhead[C]{\tiny{\shch}}
+\fancyhead[RO,LE]{{\runningheadfont\thepage}}
+\fancyhead[C]{{\runningheadfont\shch}}
 \fancyfoot[R,C,L]{}
 \renewcommand{\headrulewidth}{0.4pt}
 \sloppy

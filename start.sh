@@ -13,7 +13,11 @@ if [[ $(docker --version) == *podman* ]]; then
   user_options+=(--userns=keep-id)
 fi
 
+if [[ $# -eq 0 ]]; then
+  set -- dom_compl.tex
+fi
+
 docker run --rm \
   "${user_options[@]}" \
   -v "$PWD:/work" \
-  compline-tex dom_compl.tex
+  compline-tex "$@"

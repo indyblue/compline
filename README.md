@@ -10,6 +10,38 @@ With Docker (or its Podman compatibility command) installed and running:
 ./start.sh
 ```
 
+For the A5 comb-bound edition:
+
+```sh
+./start.sh dom_compl_a5.tex
+```
+
+This writes `dom_compl_a5.pdf` at 148 × 210 mm, with 12 pt body text,
+9.5 pt rubrics, and smaller chant notation. Duplex pages have a 17 mm inner
+margin and 12 mm outer, top, and bottom margins. The extra 5 mm on the inner
+edge allows for comb binding. Adjust the settings in `dom_compl_a5.tex` to
+change this edition without changing the large-format defaults.
+
+For Compline throughout the week in the same A5 format:
+
+```sh
+./start.sh compline_week_a5.tex
+```
+
+This writes `compline_week_a5.pdf`. The opening, hymns, concluding prayers,
+Marian antiphons, and seasonal material appear once. The front index and each
+day's psalm section refer to these common pages; the PDF references are clickable.
+Wednesday, Friday, and Saturday also have Paschaltide psalm pointing in tone
+VIII G, matching the common Easter antiphon.
+
+The weekly and Sunday editions share the files in `tex/common/`. A5 settings
+are centralized in `config/a5.tex`. Weekday psalm texts are in `data/psalms/`,
+with pointed text and first-verse notation in `tex/psalms/`; the daily order is
+recorded in `data/weekdays.json`. Antiphon scores are in `chants/weekdays/`.
+The TeX files are the build inputs; the plain data files preserve the source
+texts and do not automatically regenerate cadence pointing when edited.
+See [SOURCES.md](SOURCES.md) for the weekday sources and editorial scope.
+
 The first run builds the `compline-tex` image and downloads the TeX dependencies.
 The PDF is written to `dom_compl.pdf` in this directory. The launcher can be
 called from any working directory.

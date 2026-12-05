@@ -1,0 +1,79 @@
+[
+  {
+    "key": "monday",
+    "title": "Feria secunda",
+    "short": "Fer. II",
+    "tone": "8.",
+    "ending": "G",
+    "display": "VIII. G",
+    "psalms": [
+      "006",
+      "007-1",
+      "007-2"
+    ]
+  },
+  {
+    "key": "tuesday",
+    "title": "Feria tertia",
+    "short": "Fer. III",
+    "tone": "8.",
+    "ending": "G",
+    "display": "VIII. G",
+    "psalms": [
+      "011",
+      "012",
+      "015"
+    ]
+  },
+  {
+    "key": "wednesday",
+    "title": "Feria quarta",
+    "short": "Fer. IV",
+    "tone": "3.",
+    "ending": "a",
+    "display": "III. a",
+    "psalms": [
+      "033-1",
+      "033-2",
+      "060"
+    ]
+  },
+  {
+    "key": "thursday",
+    "title": "Feria quinta",
+    "short": "Fer. V",
+    "tone": "8.",
+    "ending": "G",
+    "display": "VIII. G",
+    "psalms": [
+      "069",
+      "070-1",
+      "070-2"
+    ]
+  },
+  {
+    "key": "friday",
+    "title": "Feria sexta",
+    "short": "Fer. VI",
+    "tone": "7.",
+    "ending": "c",
+    "display": "VII. c",
+    "psalms": [
+      "076-1",
+      "076-2",
+      "085"
+    ]
+  },
+  {
+    "key": "saturday",
+    "title": "Sabbato",
+    "short": "Sabb.",
+    "tone": "5.",
+    "display": "V. a",
+    "psalms": [
+      "087",
+      "102-1",
+      "102-2"
+    ]
+  }
+]

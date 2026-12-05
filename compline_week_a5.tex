@@ -1,0 +1,80 @@
+% !TeX program = lualatex
+\input{config/a5}
+\documentclass[10pt,openany]{book}
+\newcommand{\weeklyedition}{}
+\input{config/basic}
+\input{config/greg}
+\input{config/latin}
+\usepackage[hidelinks]{hyperref}
+\def\shch{Completorium}
+
+\begin{document}
+\input{config/basicD}
+\input{config/gregD}
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
+\selectlanguage{latin}
+\chapter*{Completorium\\per hebdomadam}
+\thispagestyle{empty}
+\pagetarget{weekly-index}
+\rubric{Ordo communis: initium, p.~\bl{\pageref{common-opening}}; psalmi diei, ut infra; hymnus et conclusio, p.~\bl{\pageref{common-hymn}}; antiphona B. Mariæ Virginis, p.~\bl{\pageref{common-marian}}.}\par
+\vspace{1em}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\textcolor{red}{Dies} & \textcolor{red}{Psalmi} & \textcolor{red}{Pagina}\\
+Dominica & 4, 90, 133 & \pageref{day-sunday}\\
+Feria II & 6, 7 (I, II) & \pageref{day-monday}\\
+Feria III & 11, 12, 15 & \pageref{day-tuesday}\\
+Feria IV & 33 (I, II), 60 & \pageref{day-wednesday}\\
+Feria V & 69, 70 (I, II) & \pageref{day-thursday}\\
+Feria VI & 76 (I, II), 85 & \pageref{day-friday}\\
+Sabbato & 87, 102 (I, II) & \pageref{day-saturday}\\
+\end{tabular}
+\end{center}
+\rubric{Tempore Paschali: antiphona communis, p.~\bl{\pageref{paschal-antiphon}}. Pro feriis IV et VI et sabbato, psalmi iterum notantur tono VIII. G, pp.~\bl{\pageref{paschal-wednesday}}, \bl{\pageref{paschal-friday}}, \bl{\pageref{paschal-saturday}}.}\par
+\rubric{Capitulum, p.~\bl{\pageref{capitulum}}; responsorium per Annum, p.~\bl{\pageref{common-responsory}}; Nunc dimittis, p.~\bl{\pageref{nunc_dimittis}}; oratio et benedictio, p.~\bl{\pageref{common-prayers}}.}\par
+\vspace{0.5em}
+\rubric{Hymni et responsoria propria, p.~\bl{\pageref{common-seasonal}}. Psalmodia hebdomadæ ordinariæ; in festis et diebus peculiaribus serventur rubricæ propriæ.}\par
+
+\chapter*{Initium commune}
+\pagetarget{common-opening}
+\def\shch{Initium commune}
+\input{tex/common/opening}
+\rubric{Sequuntur antiphona et psalmi diei: vide indicem, p.~\bl{\pageref{weekly-index}}.}\par
+\input{tex/common/paschal-antiphon}
+\input{tex/weekdays/sunday}
+\input{tex/weekdays/monday}
+\input{tex/weekdays/tuesday}
+\input{tex/weekdays/wednesday}
+\input{tex/weekdays/thursday}
+\input{tex/weekdays/friday}
+\input{tex/weekdays/saturday}
+
+\chapter*{Hymnus et conclusio}
+\pagetarget{common-hymn}
+\def\shch{Hymnus et conclusio}
+\rubric{Post psalmos et antiphonam repetitam dicuntur quæ sequuntur. Hymnus secundum diem vel tempus eligitur.}\par
+\input{tex/common/hymns}
+\input{tex/common/conclusion}
+\rubric{Sequitur antiphona B. Mariæ Virginis secundum tempus, p.~\bl{\pageref{common-marian}}.}\par
+
+\chapter*{Antiphonæ finales}
+\pagetarget{common-marian}
+\def\shch{Antiphonæ finales}
+\input{tex/common/marian}
+
+\chapter*{Hymni et responsoria propria}
+\pagetarget{common-seasonal}
+\def\shch{Proprium temporis}
+\rubric{Post hymnum proprium, capitulum et reliqua, p.~\bl{\pageref{capitulum}}, nisi aliter notetur.}\par
+\input{tex/common/seasonal}
+
+\chapter*{Psalmi --- Tempore Paschali}
+\pagetarget{paschal-psalms}
+\rubric{Pro feriis IV et VI et sabbato. Iidem psalmi ac per Annum, sed tono VIII. G propter antiphonam Allelúia, p.~\bl{\pageref{paschal-antiphon}}.}\par
+\input{tex/weekdays/wednesday-paschal}
+\input{tex/weekdays/friday-paschal}
+\input{tex/weekdays/saturday-paschal}
+\end{document}

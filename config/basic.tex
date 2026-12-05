@@ -1,10 +1,16 @@
-\usepackage{fancyhdr, extramarks, lettrine, paracol, multicol, geometry, fontspec, xcolor, calc, xstring, ifthen}
+\usepackage{fancyhdr, extramarks, lettrine, needspace, paracol, multicol, geometry, fontspec, xcolor, calc, xstring, ifthen}
 \usepackage[english]{babel}
+\providecommand{\chaptertitlefont}{\Huge}
+\providecommand{\chapterbottomspace}{30pt}
+\providecommand{\runningheadfont}{\tiny}
+\providecommand{\headerseparation}{25pt}
+\providecommand{\dropcapclearance}{}
+\newcommand{\pagetarget}[1]{\ifdefined\phantomsection\phantomsection\fi\label{#1}}
 
 \geometry{
 	paperwidth=\pw, paperheight=\ph,
 	twoside, hmargin={\mg,\m},
-	vmargin=\m, headheight=14pt
+	vmargin=\m, headheight=14pt, headsep=\headerseparation
 }
 
 \setmainfont{FreeSerif}[Scale=\scalefont]
@@ -41,9 +47,10 @@
 	{\parindent \z@ \position \reset@font
 		\par\nobreak
 		\vspace*{10\p@}%
-		{\Huge \bfseries \textsc{\textcolor{red}{#1}}\par\nobreak}
+		{\chaptertitlefont \bfseries \textsc{\textcolor{red}{#1}}\par\nobreak}
 		\par\nobreak
-		\vskip 30\p@
+		\vskip \chapterbottomspace
 }}
+\let\@makeschapterhead\@makechapterhead
 \setlength\columnseprule{.4pt}
 \makeatother
